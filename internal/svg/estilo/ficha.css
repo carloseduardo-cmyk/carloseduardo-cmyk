@@ -1,0 +1,5 @@
+.moldura-retrato { fill: var(--fundo); stroke: var(--hi); stroke-width: 3; }
+.retrato { image-rendering: pixelated; }
+.separador { stroke: var(--dim); stroke-width: 2; stroke-dasharray: 4 6; }
+.barra { stroke: var(--hi); stroke-width: 2; fill: none; }
+.barra.cheia { fill: var(--hi); }

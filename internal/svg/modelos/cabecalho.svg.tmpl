@@ -1,0 +1,23 @@
+{{define "cabecalho"}}{{template "abrir" .Painel}}
+<g>{{range .Estrelas}}
+  <rect class="estrela" x="{{.X}}" y="{{.Y}}" width="3" height="3" style="--atraso: {{.Atraso}}s"/>{{end}}
+</g>
+
+<text class="t placar mid" x="52" y="62">PLAYER 1</text>
+<text class="t placar hi" x="{{.Painel.Centro}}" y="62" text-anchor="middle">HI {{.Placar}}</text>
+<text class="t placar mid" x="{{.Painel.Direita}}" y="62" text-anchor="end">CREDIT 01</text>
+
+<text class="t nome hi brilho" x="{{.Painel.Centro}}" y="138" text-anchor="middle">{{x .Nome}}</text>
+<text class="v subtitulo mid" x="{{.Painel.Centro}}" y="186" text-anchor="middle">{{x .Subtitulo}}</text>
+
+{{range .Invasores}}<g class="invasor">{{range .}}<rect x="{{.X}}" y="{{.Y}}" width="6" height="6"/>{{end}}</g>
+{{end}}
+
+{{range .Trilhos}}<line class="trilho" x1="24" x2="{{$.Painel.FimDoTrilho}}" y1="{{.}}" y2="{{.}}"/>
+{{end}}
+<g class="brilho">{{range .Pacotes}}
+  <rect class="pacote {{.Tom}}" x="-40" y="{{.Y}}" width="14" height="14" style="--duracao: {{.Duracao}}s; --atraso: {{.Atraso}}s"/>{{end}}
+</g>
+
+<text class="t aviso hi piscar" x="{{.Painel.Centro}}" y="{{.YAviso}}" text-anchor="middle">INSERT COIN TO CONTINUE</text>
+{{template "fechar" .Painel}}{{end}}

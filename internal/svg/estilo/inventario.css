@@ -1,0 +1,4 @@
+.caixa { fill: var(--fundo); stroke: var(--mid); stroke-width: 2; }
+.icone { fill: var(--hi); }
+.item { animation: pulsar 3s ease-in-out infinite; animation-delay: var(--atraso); }
+@keyframes pulsar { 50% { opacity: .7; } }

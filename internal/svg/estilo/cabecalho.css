@@ -1,0 +1,18 @@
+.nome { font-size: 46px; }
+.subtitulo { font-size: 34px; }
+.placar { font-size: 13px; }
+.aviso { font-size: 14px; }
+
+/* Estrelas e pacotes recebem duração e atraso próprios por variável no markup. */
+.estrela { fill: var(--mid); animation: cintilar 3s steps(2) infinite; animation-delay: var(--atraso); }
+@keyframes cintilar { 50% { opacity: .12; } }
+
+.trilho { stroke: var(--dim); stroke-width: 2; stroke-dasharray: 6 6; }
+.pacote {
+  animation: correr var(--duracao) linear infinite;
+  animation-delay: var(--atraso);
+}
+@keyframes correr { to { transform: translateX(1280px); } }
+
+.invasor { fill: var(--mid); animation: flutuar 1.2s steps(2) infinite; }
+@keyframes flutuar { 50% { transform: translateY(6px); } }

@@ -1,0 +1,17 @@
+{{define "ficha"}}{{template "abrir" .Painel}}
+{{template "titulo" .Titulo}}
+
+<rect class="moldura-retrato" x="52" y="86" width="216" height="216"/>
+<image class="retrato" x="60" y="94" width="200" height="200" href="{{.Retrato}}"/>
+<text class="t miudo hi piscar" x="160" y="322" text-anchor="middle">▶ P1 READY</text>
+<line class="separador" x1="330" y1="90" x2="330" y2="300"/>
+
+{{range .Linhas}}<text class="t rotulo mid" x="400" y="{{.Y}}">{{x .Rotulo}}</text>
+<text class="v valor hi" x="560" y="{{.YValor}}">{{x .Valor}}</text>
+{{end}}
+{{with .Missao}}<text class="t rotulo mid" x="400" y="{{.Y}}">{{x .Rotulo}}</text>
+<text class="v valor hi" x="560" y="{{.YValor}}">{{x .Valor}}</text>
+<g>{{range .Barras}}<rect class="barra{{if .Cheia}} cheia{{end}}" x="{{.X}}" y="{{.Y}}" width="18" height="18"/>{{end}}</g>
+<text class="t miudo hi piscar" x="{{.XCarregando}}" y="{{.Y}}">LOADING...</text>
+{{end}}
+{{template "fechar" .Painel}}{{end}}

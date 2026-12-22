@@ -1,0 +1,29 @@
+{{define "animar"}}<animate attributeName="{{.Atributo}}" calcMode="discrete" keyTimes="{{.Tempos}}" values="{{.Valores}}" dur="{{.Duracao}}" repeatCount="indefinite"/>{{end}}
+
+{{define "tetris"}}{{template "abrir" .Painel}}
+{{template "titulo" .Titulo}}
+
+<text class="t miudo mid" x="60" y="110">RAW DATA ▼</text>
+<g>{{range .Gotas}}
+  <rect class="gota {{.Tom}}" x="{{.X}}" y="96" width="{{.L}}" height="{{.A}}" style="--duracao: {{.Duracao}}s; --atraso: {{.Atraso}}s"/>{{end}}
+</g>
+<text class="t seta mid" x="258" y="206">▶</text>
+
+{{with .Poco}}<rect class="poco" x="{{.X}}" y="{{.Y}}" width="{{.L}}" height="{{.A}}"/>{{end}}
+{{range .LinhasDoPoco}}<line class="linha-poco" x1="{{.X1}}" x2="{{.X2}}" y1="{{.Y}}" y2="{{.Y}}"/>
+{{end}}
+<g>{{range .Blocos}}
+  <rect class="bloco {{.Tom}}" x="{{.X}}" y="-100" width="{{$.LadoBloco}}" height="{{$.LadoBloco}}" opacity="0">{{template "animar" .Y}}{{template "animar" .Brilho}}</rect>{{end}}
+</g>
+<text class="t miudo mid" x="{{.XPoco}}" y="{{.YRodapePoco}}" text-anchor="middle">CLEAN ROWS</text>
+<text class="t seta mid" x="{{.XSetaTabela}}" y="180">▶</text>
+
+<text class="t miudo mid" x="{{.XTabela}}" y="128">TABLE contributions_{{.Ano}}</text>
+<g>{{range .Vagas}}<rect class="vaga" x="{{.X}}" y="{{.Y}}" width="{{$.LadoCelula}}" height="{{$.LadoCelula}}"/>{{end}}</g>
+{{range .Colunas}}<g opacity="{{.Opacidade}}">{{with .Revelar}}{{template "animar" .}}{{end}}{{range .Celulas}}<rect class="nivel-{{.Nivel}}" x="{{.X}}" y="{{.Y}}" width="{{$.LadoCelula}}" height="{{$.LadoCelula}}"/>{{end}}</g>
+{{end}}
+{{range .Contadores}}<text class="t contador hi" x="{{$.XTabela}}" y="258" opacity="0">{{template "animar" .Mostrar}}ROWS LOADED {{.Linhas}}</text>
+{{end}}
+{{range $i, $l := .Legenda}}<text class="v texto mid" x="{{$.XTabela}}" y="{{index $.YLegenda $i}}">{{x $l}}</text>
+{{end}}
+{{template "fechar" .Painel}}{{end}}

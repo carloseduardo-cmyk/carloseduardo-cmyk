@@ -1,0 +1,31 @@
+{{/* Partes comuns: abertura com estilo e defs, moldura, título e fechamento com scanlines. */}}
+
+{{define "abrir"}}<svg xmlns="http://www.w3.org/2000/svg" width="{{.Largura}}" height="{{.Altura}}" viewBox="0 0 {{.Largura}} {{.Altura}}">
+<style><![CDATA[
+{{.CSS}}
+]]></style>
+<defs>
+  <filter id="brilho" x="-20%" y="-50%" width="140%" height="200%">
+    <feGaussianBlur stdDeviation="2.2" result="borrado"/>
+    <feMerge><feMergeNode in="borrado"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="varredura" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect class="linha-varredura" width="4" height="2"/>
+  </pattern>
+  <radialGradient id="crt" cx=".5" cy=".45" r=".8">
+    <stop offset="0" class="crt-centro"/>
+    <stop offset="1" class="crt-borda"/>
+  </radialGradient>
+</defs>
+<rect class="tela" width="{{.Largura}}" height="{{.Altura}}"/>
+{{with .MolduraExterna}}<rect class="moldura-externa" x="{{.X}}" y="{{.Y}}" width="{{.L}}" height="{{.A}}"/>{{end}}
+{{with .MolduraInterna}}<rect class="moldura-interna" x="{{.X}}" y="{{.Y}}" width="{{.L}}" height="{{.A}}"/>{{end}}
+{{end}}
+
+{{define "titulo"}}<text class="t titulo hi brilho" x="52" y="62">{{x .Texto}}</text>
+{{with .Canto}}<text class="t canto mid" x="{{$.XCanto}}" y="62" text-anchor="end">{{x .}}</text>{{end}}
+{{end}}
+
+{{define "fechar"}}<rect class="varredura" width="{{.Largura}}" height="{{.Altura}}"/>
+</svg>
+{{end}}

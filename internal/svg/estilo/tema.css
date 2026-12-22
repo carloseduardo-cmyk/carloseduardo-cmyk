@@ -1,0 +1,9 @@
+/* Monitor de fósforo verde: uma cor só, mudando a intensidade.
+   hi = traço aceso, mid = meia intensidade, dim = grade apagada. */
+svg {
+  --fundo: #000000;
+  --painel: #030d06;
+  --hi: #7dffa0;
+  --mid: #2fd25c;
+  --dim: #0f3d1d;
+}

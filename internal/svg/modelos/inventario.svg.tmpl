@@ -1,0 +1,10 @@
+{{define "inventario"}}{{template "abrir" .Painel}}
+{{template "titulo" .Titulo}}
+{{range .Itens}}
+<g class="item" style="--atraso: {{.Atraso}}s">
+  <rect class="caixa" x="{{.X}}" y="{{.Y}}" width="{{$.Lado}}" height="{{$.Lado}}"/>
+  <path class="icone" transform="translate({{.XIcone}} {{.YIcone}}) scale(2)" d="{{.Desenho}}"/>
+</g>
+<text class="v texto mid" x="{{.XRotulo}}" y="{{.YRotulo}}" text-anchor="middle">{{x .Nome}}</text>
+{{end}}
+{{template "fechar" .Painel}}{{end}}

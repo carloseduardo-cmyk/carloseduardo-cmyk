@@ -1,0 +1,22 @@
+/* Enxurrada de dados brutos à esquerda. */
+.gota {
+  animation: cair var(--duracao) linear infinite;
+  animation-delay: var(--atraso);
+}
+@keyframes cair { to { transform: translateY(170px); } }
+
+/* Poço do Tetris. Os blocos se movem por SMIL (<animate>), gerado da simulação. */
+.poco { fill: none; stroke: var(--mid); stroke-width: 2; }
+.linha-poco { stroke: var(--dim); stroke-width: 1; }
+.bloco.tom-0 { fill: var(--mid); }
+.bloco.tom-1 { fill: var(--hi); }
+
+/* Tabela de contribuições, pintada como o gráfico do GitHub em quatro níveis. */
+.vaga { fill: none; stroke: var(--dim); stroke-width: 1; }
+.nivel-0 { fill: var(--dim); }
+.nivel-1 { fill: var(--mid); opacity: .55; }
+.nivel-2 { fill: var(--mid); }
+.nivel-3 { fill: var(--hi); opacity: .75; }
+.nivel-4 { fill: var(--hi); }
+.contador { font-size: 12px; }
+.seta { font-size: 14px; }

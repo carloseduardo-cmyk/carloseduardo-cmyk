@@ -1,0 +1,28 @@
+/* Comum a todos os painéis: tela, moldura, tipografia e animações curtas. */
+
+.tela { fill: url(#crt); }
+.crt-centro { stop-color: var(--painel); }
+.crt-borda { stop-color: var(--fundo); }
+.varredura { fill: url(#varredura); pointer-events: none; }
+.linha-varredura { fill: #000; opacity: .35; }
+
+.moldura-externa { fill: none; stroke: var(--hi); stroke-width: 3; filter: url(#brilho); }
+.moldura-interna { fill: none; stroke: var(--mid); stroke-width: 1.5; opacity: .6; }
+.brilho { filter: url(#brilho); }
+
+.hi { fill: var(--hi); }
+.mid { fill: var(--mid); }
+.dim { fill: var(--dim); }
+
+/* Press Start 2P para títulos e rótulos, VT323 para texto corrido. */
+.t { font-family: 'Press Start 2P', monospace; }
+.v { font-family: 'VT323', monospace; }
+.titulo { font-size: 15px; }
+.canto { font-size: 11px; }
+.rotulo { font-size: 13px; }
+.miudo { font-size: 10px; }
+.texto { font-size: 22px; }
+.valor { font-size: 28px; }
+
+.piscar { animation: piscar 1.1s steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }

@@ -1,0 +1,39 @@
+{
+  "nome": "CARLOS MADRID",
+  "subtitulo": "FULL STACK ENGINEER  ▸  DATA PIPELINES  ▸  GO · JAVA · REACT",
+  "ficha": [
+    { "rotulo": "CLASS", "valor": "FULL STACK ENGINEER" },
+    { "rotulo": "GUILD", "valor": "SELLERS" },
+    { "rotulo": "BASE", "valor": "FLORIANÓPOLIS · SC" },
+    { "rotulo": "MAIN", "valor": "GO · JAVA / SPRING BOOT" },
+    { "rotulo": "FRONT", "valor": "REACT · TYPESCRIPT" },
+    { "rotulo": "SPECIAL", "valor": "DATA PIPELINES · BIGQUERY" }
+  ],
+  "missao": { "rotulo": "SIDE QUEST", "valor": "RUST", "progresso": 3, "total": 8 },
+  "inventario": [
+    { "icone": "go", "nome": "GO" },
+    { "icone": "openjdk", "nome": "JAVA" },
+    { "icone": "springboot", "nome": "SPRING" },
+    { "icone": "python", "nome": "PYTHON" },
+    { "icone": "typescript", "nome": "TS" },
+    { "icone": "react", "nome": "REACT" },
+    { "icone": "redux", "nome": "REDUX" },
+    { "icone": "tailwindcss", "nome": "TAILWIND" },
+    { "icone": "vite", "nome": "VITE" },
+    { "icone": "mui", "nome": "MUI" },
+    { "icone": "googlebigquery", "nome": "BIGQUERY" },
+    { "icone": "postgresql", "nome": "POSTGRES" },
+    { "icone": "oracle", "nome": "ORACLE" },
+    { "icone": "duckdb", "nome": "DUCKDB" },
+    { "icone": "rabbitmq", "nome": "RABBITMQ" },
+    { "icone": "docker", "nome": "DOCKER" },
+    { "icone": "kubernetes", "nome": "K8S" },
+    { "icone": "googlecloud", "nome": "GCP" },
+    { "icone": "githubactions", "nome": "ACTIONS" },
+    { "icone": "keycloak", "nome": "KEYCLOAK" }
+  ],
+  "legenda": [
+    "A ENXURRADA CHEGA BAGUNÇADA E SAI EM LINHAS.",
+    "CADA QUADRADO DA TABELA É UM DIA COM CONTRIBUIÇÕES."
+  ]
+}

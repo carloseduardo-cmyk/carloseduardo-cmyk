@@ -13,29 +13,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  svgs:
+  imagens:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Baixar o calendário de contribuições
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh api graphql -F login="${{ github.repository_owner }}" -f query='
-            query($login: String!) {
-              user(login: $login) {
-                contributionsCollection {
-                  contributionCalendar {
-                    totalContributions
-                    weeks { contributionDays { date contributionCount contributionLevel weekday } }
-                  }
-                }
-              }
-            }' > "$RUNNER_TEMP/calendario.json"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
 
       - name: Gerar os SVGs
-        run: python3 scripts/build.py --calendar "$RUNNER_TEMP/calendario.json" --src src --out assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: go run ./cmd/perfil
 
       - name: Publicar se mudou
         run: |
