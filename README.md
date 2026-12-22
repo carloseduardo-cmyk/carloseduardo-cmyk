@@ -20,11 +20,9 @@ No back-end escrevo principalmente em Go e Java (Spring Boot). Para ETL uso Go, 
 
 Também: BigQuery, DuckDB, Oracle (PL/SQL), Keycloak (OAuth 2.0 e OpenID Connect) e OpenTelemetry.
 
-**Estudando agora**
+**Estudando agora:** <img src="assets/rust.svg" alt="" height="20" align="top"> Rust
 
-<img src="assets/rust.svg" alt="Rust" height="40"> Rust
-
-A maior parte do meu código fica em repositórios privados da empresa, então quase nada aparece aqui.
+A maior parte do meu código fica em repositórios privados da empresa. O gráfico abaixo conta essas contribuições, mas os projetos não aparecem aqui.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Carlos%20Madrid-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/carlos-madrid-632a151ba)
 
@@ -35,6 +33,6 @@ Full-stack software engineer at Sellers, based in Florianópolis, Brazil. I work
 
 On the back end I mostly write Go and Java (Spring Boot). For ETL I use Go, Java, Python (Polars, Pandas, PyArrow) and SQL on BigQuery, PostgreSQL, Oracle and DuckDB, reading and writing CSV, Parquet and Arrow. On the front end I use React and TypeScript. I'm currently learning Rust.
 
-Most of my code lives in private company repositories, so little of it shows up here.
+Most of my code lives in private company repositories. The contribution graph counts that work, but the projects themselves don't show up here.
 
 </details>
