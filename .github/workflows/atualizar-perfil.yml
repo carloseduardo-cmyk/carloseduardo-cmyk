@@ -1,0 +1,47 @@
+name: Atualizar perfil
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-perfil
+  cancel-in-progress: true
+
+jobs:
+  svgs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar o calendário de contribuições
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api graphql -F login="${{ github.repository_owner }}" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks { contributionDays { date contributionCount contributionLevel weekday } }
+                  }
+                }
+              }
+            }' > "$RUNNER_TEMP/calendario.json"
+
+      - name: Gerar os SVGs
+        run: python3 scripts/build.py --calendar "$RUNNER_TEMP/calendario.json" --src src --out assets
+
+      - name: Publicar se mudou
+        run: |
+          git add assets
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Perfil: atualiza placar e tabela de contribuições"
+          git push
